@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mom's Profile & Story | M&D </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2C2926;
+            --text-muted: #78716A;
+            --accent: #8C6D53;
+            --border-color: #EAE4DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .logo-badge {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+	.nav-logo-img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+}
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            max-width: 820px;
+            margin: 60px auto 30px auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .subtitle-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .page-header h1 {
+            font-size: 52px;
+            line-height: 1.12;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* --- FILTER TABS --- */
+        .filter-bar {
+            max-width: 920px;
+            margin: 0 auto 45px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background-color: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        /* --- MAIN WRAPPER --- */
+        .page-wrapper {
+            max-width: 920px;
+            margin: 0 auto 80px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* --- BIODATA PROFILE CARD --- */
+        .bio-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 34px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 32px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .bio-photo-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px 12px 16px 12px;
+            text-align: center;
+        }
+
+        .bio-photo-box img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 12px;
+            background-color: #EAE4DC;
+            display: block;
+        }
+
+        .photo-caption {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .bio-details h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .bio-intro {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .bio-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 18px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .bio-list li {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .bio-label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .bio-value {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* --- SECTION HEADINGS --- */
+        .section-divider {
+            margin-top: 10px;
+            margin-bottom: -12px;
+        }
+
+        .section-divider h2 {
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        .section-divider p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* --- STORY / EDUCATION / CAREER CARDS --- */
+        .story-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.04);
+            border-color: var(--accent);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .story-photo-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 10px 14px 10px;
+            text-align: center;
+        }
+
+        .story-photo-box img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            background-color: #EAE4DC;
+            display: block;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chapter-tag {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .expand-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .expand-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .story-card h3 {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .story-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .extra-note {
+            display: none;
+            margin-top: 16px;
+            padding: 16px 20px;
+            background-color: var(--bg-color);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .extra-note.open {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        /* --- FAVOURITE SONGS SECTION --- */
+        .songs-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .now-playing-bar {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .now-playing-info span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+        }
+
+        .now-playing-info strong {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .now-playing-info small {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .song-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .song-item {
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .song-item:hover,
+        .song-item.playing {
+            border-color: var(--accent);
+            background-color: var(--bg-color);
+        }
+
+        .song-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .song-num {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            width: 24px;
+        }
+
+        .song-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .song-artist {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .song-badge {
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .song-item.playing .song-badge {
+            background-color: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BOTTOM CTA --- */
+        .next-step-box {
+            padding: 38px 28px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .next-step-box h3 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .next-step-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-dark {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-dark:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-light {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-light:hover {
+            border-color: var(--text-main);
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 8px;
+            width: 32px;
+            height: 32px;
+            line-height: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 14px;
+            background-color: var(--card-bg);
+        }
+
+        .back-to-top:hover {
+            border-color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 850px) {
+            .page-header h1 {
+                font-size: 40px;
+            }
+            .bio-card,
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+            .bio-list {
+                grid-template-columns: 1fr;
+            }
+            .bio-card,
+            .story-card,
+            .songs-box {
+                padding: 24px;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 14px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+
+	body.dark-mode {
+    --bg-color: #171513;
+    --card-bg: #221F1C;
+    --text-main: #F5F1EC;
+    --text-muted: #B5ADA4;
+    --accent: #C79F7A;
+    --soft-accent: #2D2823;
+    --border-color: #35302B;
+    --nav-bg: rgba(23, 21, 19, 0.92);
+    --spotlight-grad: linear-gradient(145deg, #24201D 0%, #1C1916 100%);
+}
+
+body.dark-mode .hero-photo-card,
+body.dark-mode .clock-widget,
+body.dark-mode .nav-card,
+body.dark-mode .spotlight-card,
+body.dark-mode .letter-card,
+body.dark-mode .pillar-card,
+body.dark-mode .wish-wall-card,
+body.dark-mode .next-step-box {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-mode .wish-input {
+    background-color: var(--soft-accent);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .wish-input::placeholder {
+    color: var(--text-muted);
+}
+
+body.dark-mode .back-to-top {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+    
+   body.dark-mode header {
+    background-color: rgba(23, 21, 19, 0.94) !important;
+    border-bottom-color: #35302B !important;
+}
+
+body.dark-mode nav ul li a {
+    color: #B5ADA4 !important;
+}
+
+body.dark-mode nav ul li a:hover,
+body.dark-mode nav ul li a.active {
+    color: #F5F1EC !important;
+}
+
+body.dark-mode .logo span {
+    color: #B5ADA4 !important;
+}
+
+/* Fix butang aktif / filter tag supaya teks sentiasa kontras & jelas */
+body.dark-mode .mode-btn.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .tag-btn.active,
+body.dark-mode .tab-btn.active,
+body.dark-mode button.active {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+    border-color: #C79F7A !important;
+}
+
+body.dark-mode .btn-primary,
+body.dark-mode .btn-dark,
+body.dark-mode .unfold-btn,
+body.dark-mode .wish-submit {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+}
+
+/* Betulkan butang supaya tak jadi putih tulisan putih */
+body.dark-mode button,
+body.dark-mode .btn,
+body.dark-mode .btn-primary,
+body.dark-mode .btn-dark,
+body.dark-mode .unfold-btn,
+body.dark-mode .wish-submit,
+body.dark-mode .fav-btn,
+body.dark-mode .love-btn,
+body.dark-mode .pin-btn,
+body.dark-mode .shuffle-btn {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+    border-color: #C79F7A !important;
+}
+
+/* Betulkan kotak besar spotlight yang kekal putih */
+body.dark-mode .spotlight-card,
+body.dark-mode .dedication-box,
+body.dark-mode .spotlight-box {
+    background: #221F1C !important;
+    background-color: #221F1C !important;
+    color: #F5F1EC !important;
+    border-color: #35302B !important;
+}
+
+body.dark-mode .spotlight-quote,
+body.dark-mode .spotlight-card blockquote,
+body.dark-mode .spotlight-card p {
+    color: #F5F1EC !important;
+}
+
+/* Betulkan label / badge atas gambar */
+body.dark-mode .child-badge,
+body.dark-mode .card-badge,
+body.dark-mode .tag-pill {
+    background-color: #221F1C !important;
+    color: #F5F1EC !important;
+    border-color: #C79F7A !important;
+}
+    </style>
+<link rel="icon" type="image/png" href="castle.png">
+</head>
+<body id="top">
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+    <img src="castle.png" alt="Mom & Dad Logo" class="nav-logo-img">
+    Mom & Dad <span>little moments, kept</span>
+</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="mom.html" class="active">Mom</a></li>
+                    <li><a href="dad.html">Dad</a></li>
+                    <li><a href="family.html">Family</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <span class="subtitle-tag">Her Profile & Journey</span>
+        <h1>Meet <em>Mom.</em></h1>
+        <p>A closer look at who she is—from her biodata and school days to decades of dedicated service, honours, and favourite songs.</p>
+    </section>
+
+    <!-- FILTER TABS -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterSection('all', this)">All Sections</button>
+        <button class="filter-btn" onclick="filterSection('biodata', this)">Biodata</button>
+        <button class="filter-btn" onclick="filterSection('education', this)">Education Journey</button>
+        <button class="filter-btn" onclick="filterSection('career', this)">Career & Achievements</button>
+        <button class="filter-btn" onclick="filterSection('songs', this)">Favourite Songs</button>
+    </div>
+
+    <main class="page-wrapper">
+
+        <!-- 1. BIODATA PROFILE -->
+        <section class="bio-card reveal" data-group="biodata">
+            <div class="bio-photo-box">
+                <img src="mama-16.jpeg" alt="Mom profile photo">
+                <p class="photo-caption">our steady heart & strength ♡</p>
+            </div>
+
+            <div class="bio-details">
+                <span class="subtitle-tag">Biodata Profile</span>
+                <h2>Nur Emieza Binti Nyohid</h2>
+                <p class="bio-intro">A devoted mother and a Bidayuh woman who is the fourth of seven siblings, known for her quiet resilience, warmth, and deep commitment to her family with green as her favorite color..</p>
+
+                <ul class="bio-list">
+                    <li>
+                        <span class="bio-label">Date of Birth</span>
+                        <span class="bio-value">7 September 1975</span>
+                    </li>
+                    <li>
+                        <span class="bio-label">Birthplace</span>
+                        <span class="bio-value">Hospital Umum Sarawak (HUS), Kuching</span>
+                    </li>
+                    <li>
+                        <span class="bio-label">Favourite Moment</span>
+                        <span class="bio-value">Peaceful morning</span>
+                    </li>
+                    <li>
+                        <span class="bio-label">Age</span>
+                        <span class="bio-value">51 Years Old</span>
+                    </li>
+                </ul>
+
+                <button class="expand-btn" onclick="toggleNote(this, 'bio-note')">Read personal note +</button>
+                <div id="bio-note" class="extra-note">
+                    <strong>At Home:</strong> A kind mother who hardly ever gets angry, even with her troublesome kids.
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EDUCATION JOURNEY -->
+        <div class="section-divider reveal" data-group="education">
+            <span class="subtitle-tag">01 · Growing & Learning</span>
+            <h2>Education Journey</h2>
+            <p>Her learning path from early schooling days to higher studies and professional training.</p>
+        </div>
+
+        <!-- Primary School -->
+        <article class="story-card reveal" data-group="education">
+            <div class="story-grid">
+                <div>
+                    <div class="story-meta">
+                        <span class="chapter-tag">Primary School · SRK BATU LINTANG</span>
+                        <button class="expand-btn" onclick="toggleNote(this, 'edu1')">Read memory note +</button>
+                    </div>
+                    <h3>Early School Days</h3>
+                    <p>Where her foundational learning, friendships, and early curiosity began—building simple daily habits that stayed with her as she grew older.</p>
+                </div>
+                <div class="story-photo-box">
+                    <img src="sekolah1.jpg" alt="Mom primary school">
+                    <p class="photo-caption">1982-1987</p>
+                </div>
+            </div>
+            <div id="edu1" class="extra-note">
+                <strong>Little Note:</strong> Her very first school where she gained not just knowledge, but also lasting memories, courage, and what it truly meant to grow up.
+            </div>
+        </article>
+
+        <!-- High School -->
+        <article class="story-card reveal" data-group="education">
+            <div class="story-grid">
+                <div>
+                    <div class="story-meta">
+                        <span class="chapter-tag">High School · SMK BATU LINTANG</span>
+                        <button class="expand-btn" onclick="toggleNote(this, 'edu2')">Read memory note +</button>
+                    </div>
+                    <h3>Secondary School Years</h3>
+                    <p>Her teenage years at secondary school—shaping her character, responsibility, and readiness for the next step after school.</p>
+                </div>
+                <div class="story-photo-box">
+                    <img src="sekolah2.jpg" alt="Mom high school">
+                    <p class="photo-caption">1988-1993</p>
+                </div>
+            </div>
+            <div id="edu2" class="extra-note">
+                <strong>Little Note:</strong> Her high school years, where she came to understand who she truly was.
+            </div>
+        </article>
+
+        <!-- University / Higher Studies -->
+        <article class="story-card reveal" data-group="education">
+            <div class="story-grid">
+                <div>
+                    <div class="story-meta">
+                        <span class="chapter-tag">University / Open University Malaysia (OUM)</span>
+                        <button class="expand-btn" onclick="toggleNote(this, 'edu3')">Read memory note +</button>
+                    </div>
+                    <h3>Higher Education & Growth</h3>
+                    <p>Continuing her studies in the Bachelor of Psychology with Honours, further broadening her perspective and deepening her lifelong commitment to service.</p>
+                </div>
+                <div class="story-photo-box">
+                    <img src="sekolah3.png" alt="Mom university">
+                    <p class="photo-caption">2020-2025</p>
+                </div>
+            </div>
+            <div id="edu3" class="extra-note">
+                <strong>Little Note:</strong> Beyond preparing her for a career, this chapter taught her the quiet lessons of strength and patience.
+            </div>
+        </article>
+
+        <!-- 3. CAREER & ACHIEVEMENTS -->
+        <div class="section-divider reveal" data-group="career">
+            <span class="subtitle-tag">02 · Service & Recognition</span>
+            <h2>Career & Achievements</h2>
+            <p>Decades of commitment in the Royal Malaysia Police, missions, and honours earned along the way.</p>
+        </div>
+
+        <!-- Career Entry & Training -->
+        <article class="story-card reveal" data-group="career">
+            <div class="story-grid">
+                <div>
+                    <div class="story-meta">
+                        <span class="chapter-tag">Since 1998 · PDRM & Training</span>
+                        <button class="expand-btn" onclick="toggleNote(this, 'car1')">Read memory note +</button>
+                    </div>
+                    <h3>Joining PULASAR & Police Training</h3>
+                    <p>Stepped into the force as a Constable at PULASAR in 1998 and underwent rigorous training in Ipoh and Ulu Kinta—building mental toughness, discipline, and duty-first values.</p>
+                </div>
+                <div class="story-photo-box">
+                    <img src="mama-3.jpeg" alt="Mom police training">
+                    <p class="photo-caption">PULASAR, Jalan Puncak Borneo </p>
+                </div>
+            </div>
+            <div id="car1" class="extra-note">
+                <strong>Little Note:</strong> Tough training grounds turned a young recruit into a dependable officer ready for any assignment.
+            </div>
+        </article>
+
+        <!-- Air Wing & 28 Years Service -->
+        <article class="story-card reveal" data-group="career">
+            <div class="story-grid">
+                <div>
+                    <div class="story-meta">
+                        <span class="chapter-tag">28 Years · Pasukan Gerakan Udara (PGU) </span>
+                        <button class="expand-btn" onclick="toggleNote(this, 'car2')">Read memory note +</button>
+                    </div>
+                    <h3>Inspector in the Police Air Wing Unit</h3>
+                    <p>Over 28 years in the Royal Malaysia Police, she served in Kuching with quiet leadership, focus, and steady commitment to her role.</p>
+                </div>
+                <div class="story-photo-box">
+                    <img src="mama-2.jpeg" alt="Mom Air Wing Unit">
+                    <p class="photo-caption">28 years of dedicated service</p>
+                </div>
+            </div>
+            <div id="car2" class="extra-note">
+                <strong>Little Note:</strong> Nearly three decades of serving in the Air Wing Unit—a journey filled with responsibility and honour.
+            </div>
+        </article>
+
+        <!-- Achievements & Missions -->
+        <article class="story-card reveal" data-group="career">
+            <div class="story-grid">
+                <div>
+                    <div class="story-meta">
+                        <span class="chapter-tag">Achievements & Missions</span>
+                        <button class="expand-btn" onclick="toggleNote(this, 'car3')">Read memory note +</button>
+                    </div>
+                    <h3>A Royal Recognition</h3>
+                    <p>Awarded the Darjah Keberanian Pasukan Polis medal by the Yang di-Pertuan Agong, one of the highest moments of her career in the force.</p>
+                </div>
+                <div class="story-photo-box">
+                    <img src="mama-13.jpeg" alt="Mom achievements and medal">
+                    <p class="photo-caption">honoured for courage & service ♡</p>
+                </div>
+            </div>
+            <div id="car3" class="extra-note">
+                <strong>Little Note:</strong> A proud reminder of her bravery, compassion in relief missions, and lasting impact in service.
+            </div>
+        </article>
+
+        <!-- 4. FAVOURITE SONGS -->
+        <div class="section-divider reveal" data-group="songs">
+            <span class="subtitle-tag">03 · Mom's Playlist</span>
+            <h2>Favourite Songs</h2>
+            <p>Click on any song below to read the little memory behind why Mom loves it.</p>
+        </div>
+
+        <section class="songs-box reveal" data-group="songs">
+            <!-- INTERACTIVE NOW PLAYING DISPLAY -->
+            <div class="now-playing-bar">
+                <div class="now-playing-info">
+                    <span>♪ Selected Track</span>
+                    <strong id="np-title">Beautiful In White — Shane Filan</strong>
+                    <small id="np-note">A classic favourite Mom always hums along to during long drives.</small>
+                </div>
+                <audio id="mom-audio" controls src="Beautiful-In-White.mp3" style="height: 36px;"></audio>
+            </div>
+
+            <div class="song-list">
+                <!-- Lagu 1 -->
+                <div class="song-item playing" onclick="selectSong(this, 'Beautiful In White — Shane Filan', 'A classic favourite Mom always hums along to during long drives.', 'Beautiful-In-White.mp3')">
+                    <div class="song-left">
+                        <span class="song-num">01</span>
+                        <div>
+                            <div class="song-title">Beautiful In White</div>
+                            <div class="song-artist">Shane Filan</div>
+                        </div>
+                    </div>
+                    <span class="song-badge">♪ Favourite</span>
+                </div>
+
+                <!-- Lagu 2 -->
+                <div class="song-item" onclick="selectSong(this, 'A Thousand Years — Christina Perri', 'Reminds us of peaceful weekend mornings at home.', 'A-Thousand-Years.mp3')">
+                    <div class="song-left">
+                        <span class="song-num">02</span>
+                        <div>
+                            <div class="song-title">A Thousand Years</div>
+                            <div class="song-artist">Christina Perri</div>
+                        </div>
+                    </div>
+                    <span class="song-badge">Select</span>
+                </div>
+
+                <!-- Lagu 3 -->
+                <div class="song-item" onclick="selectSong(this, 'It\'s My Life — Bon Jovi', 'One of the timeless tracks Mom has loved for years.', 'Its-My-Life.mp3')">
+                    <div class="song-left">
+                        <span class="song-num">03</span>
+                        <div>
+                            <div class="song-title">It's My Life</div>
+                            <div class="song-artist">Bon Jovi</div>
+                        </div>
+                    </div>
+                    <span class="song-badge">Select</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT PAGE BOX -->
+        <section class="next-step-box reveal" data-group="all">
+            <span class="subtitle-tag">Continue exploring</span>
+            <h3>Explore Dad's Story & More</h3>
+            <p>See how Dad's journey in PDRM and his hobbies complete our family story.</p>
+            <div class="btn-group">
+                <a href="dad.html" class="btn-dark">Dad's Story →</a>
+                <a href="story.html" class="btn-light">Our Story</a>
+                <a href="index.html" class="btn-light">Back to Home</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>for Mom & Dad ♡</p>
+        <p>© 2026 Dania Hannah · IMD318</p>
+        <a href="#top" class="back-to-top" title="Back to top">↑</a>
+    </footer>
+
+    <script>
+        function filterSection(group, clickedBtn) {
+            const buttons = document.querySelectorAll(".filter-btn");
+            buttons.forEach(btn => btn.classList.remove("active"));
+            clickedBtn.classList.add("active");
+
+            const items = document.querySelectorAll("[data-group]");
+            items.forEach(item => {
+                const itemGroup = item.getAttribute("data-group");
+                if (group === "all" || itemGroup === group || itemGroup === "all") {
+                    item.style.display = "";
+                    setTimeout(() => item.classList.add("visible"), 50);
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        function toggleNote(btn, noteId) {
+            const note = document.getElementById(noteId);
+            const isOpen = note.classList.toggle("open");
+            btn.textContent = isOpen ? "Hide note −" : "Read personal note +";
+        }
+
+        function selectSong(clickedItem, title, note, audioSrc) {
+            document.querySelectorAll(".song-item").forEach(item => {
+                item.classList.remove("playing");
+                item.querySelector(".song-badge").textContent = "Select";
+            });
+
+            clickedItem.classList.add("playing");
+            clickedItem.querySelector(".song-badge").textContent = "♪ Selected";
+
+            document.getElementById("np-title").textContent = title;
+            document.getElementById("np-note").textContent = note;
+
+            const audioPlayer = document.getElementById("mom-audio");
+            if (audioPlayer && audioSrc) {
+                audioPlayer.src = audioSrc;
+                audioPlayer.play().catch(() => {});
+            }
+        }
+
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach((el) => {
+                if (el.style.display === "none") return;
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 70) {
+                    el.classList.add("visible");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+        window.addEventListener("load", revealOnScroll);
+
+	if (localStorage.getItem("mnd-theme") === "dark") {
+    document.body.classList.add("dark-mode");
+}
+    </script>
+
+<script>
+        function selectSong(el, title, note, audioSrc) {
+            document.querySelectorAll('.song-item').forEach(item => {
+                item.classList.remove('playing');
+                const badge = item.querySelector('.song-badge');
+                if (badge) badge.textContent = 'Select';
+            });
+
+            el.classList.add('playing');
+            const activeBadge = el.querySelector('.song-badge');
+            if (activeBadge) activeBadge.textContent = '♪ Selected';
+
+            document.getElementById('np-title').textContent = title;
+            document.getElementById('np-note').textContent = note;
+
+            const audio = document.getElementById('mom-audio');
+            if (audio && audioSrc) {
+                audio.src = audioSrc;
+                audio.load();
+            }
+        }
+    </script>
+
+</body>
+</html>

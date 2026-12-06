@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Home | M&D </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2C2926;
+            --text-muted: #78716A;
+            --accent: #8C6D53;
+            --soft-accent: #F3ECE3;
+            --border-color: #EAE4DC;
+            --nav-bg: rgba(250, 248, 245, 0.92);
+        }
+
+        body.dark-mode {
+            --bg-color: #171513;
+            --card-bg: #221F1C;
+            --text-main: #F5F1EC;
+            --text-muted: #B5ADA4;
+            --accent: #C79F7A;
+            --soft-accent: #2D2823;
+            --border-color: #35302B;
+            --nav-bg: rgba(23, 21, 19, 0.92);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .logo-badge {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            max-width: 1100px;
+            margin: 64px auto 48px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.08;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 26px;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        /* --- HERO RIGHT STACK (CLOCK & DATE + POLAROID) --- */
+        .hero-side {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .clock-widget {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 18px 22px;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .clock-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .live-clock {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            line-height: 1;
+            color: var(--text-main);
+        }
+
+        .live-date-box {
+            text-align: right;
+        }
+
+        .live-date {
+            font-size: 13px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .live-subdate {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .hero-photo-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 12px 12px 16px 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+
+        .hero-photo-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 14px;
+            background-color: var(--soft-accent);
+            display: block;
+        }
+
+        .photo-caption {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* --- QUICK CHAPTERS SECTION --- */
+        .section-wrap {
+            max-width: 1100px;
+            margin: 0 auto 80px auto;
+            padding: 0 24px;
+        }
+
+        .section-head {
+            margin-bottom: 24px;
+        }
+
+        .section-head h2 {
+            font-size: 38px;
+            font-weight: 600;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+	.nav-logo-img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+	}
+	
+        .nav-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.04);
+        }
+
+        .nav-card span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .nav-card h3 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .nav-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 8px;
+            width: 32px;
+            height: 32px;
+            line-height: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 14px;
+            background-color: var(--card-bg);
+        }
+
+        .back-to-top:hover {
+            border-color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                margin-top: 40px;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-right {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+    </style>
+<link rel="icon" type="image/png" href="castle.png">
+</head>
+<body id="top">
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+    <img src="castle.png" alt="Mom & Dad Logo" class="nav-logo-img">
+    Mom & Dad <span>little moments, kept</span>
+</a>
+
+            <div class="nav-right">
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="mom.html">Mom</a></li>
+                        <li><a href="dad.html">Dad</a></li>
+                        <li><a href="family.html">Family</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </nav>
+                <button id="theme-btn" class="theme-toggle" onclick="toggleTheme()">☾ Dark Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div>
+            <span class="hero-tag">A Little Tribute · Since 2003</span>
+            <h1>Two lives in service, <em>one home</em> full of love.</h1>
+            <p>A warm editorial space collecting the stories, memories, achievements, and everyday moments of Mom and Dad—from duty and discipline to family and quiet joy.</p>
+            <div class="hero-buttons">
+                <a href="story.html" class="btn-primary">Read Our Story →</a>
+            </div>
+        </div>
+
+        <div class="hero-side">
+            <!-- REAL-TIME CLOCK & CALENDAR DATE -->
+            <div class="clock-widget">
+                <div>
+                    <span class="clock-label">Live Time</span>
+                    <div id="live-clock" class="live-clock">--:--:--</div>
+                </div>
+                <div class="live-date-box">
+                    <span class="clock-label">Calendar Date</span>
+                    <div id="live-date" class="live-date">Loading date...</div>
+                    <div id="live-day" class="live-subdate"></div>
+                </div>
+            </div>
+
+            <!-- HERO PHOTO CARD -->
+            <div class="hero-photo-card">
+                <!-- EDIT SINI: Letak gambar utama ('home-hero.jpg') dalam folder sama -->
+                <img src="fam23.jpeg" alt="Mom and Dad">
+                <p class="photo-caption">moments kept close at heart ♡</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK CHAPTERS -->
+    <section class="section-wrap">
+        <div class="section-head">
+            <span class="hero-tag">Explore the Pages</span>
+            <h2>Where Would You Like to Start?</h2>
+            <p>Jump straight into their shared journey, individual profiles, family page and gallery.</p>
+        </div>
+
+        <div class="cards-grid">
+            <a href="story.html" class="nav-card">
+                <span>01 · Timeline</span>
+                <h3>Our Story</h3>
+                <p>Interactive scrapbook timeline, 3D photo flips, and couple trivia.</p>
+            </a>
+
+            <a href="mom.html" class="nav-card">
+                <span>02 · Mom</span>
+                <h3>Nur Emieza</h3>
+                <p>Our calm anchor, lifelong learner, and the gentle soul of our family.</p>
+            </a>
+
+            <a href="dad.html" class="nav-card">
+                <span>03 · Dad</span>
+                <h3>Roslan bin Maazin</h3>
+                <p>Our lifelong mentor, Liverpool fan, and the steady pillar of our home.</p>
+            </a>
+
+            <a href="family.html" class="nav-card">
+                <span>04 · Siblings</span>
+                <h3>Our Family</h3>
+                <p>Four children raised under Mom and Dad's care, plus an interactive note board.</p>
+            </a>
+
+            <a href="gallery.html" class="nav-card">
+                <span>05 · Keepsakes</span>
+                <h3>Gallery</h3>
+                <p>Six pop-up photo cards, shuffled family memories and a little tribute.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p> for Mom & Dad ♡</p>
+        <p>© 2026 Dania Hannah · IMD318</p>
+        <a href="#top" class="back-to-top" title="Back to top">↑</a>
+    </footer>
+
+    <script>
+        // 1. Dark / Light Mode Toggle
+        const themeBtn = document.getElementById("theme-btn");
+
+        function applyTheme(isDark) {
+            document.body.classList.toggle("dark-mode", isDark);
+            themeBtn.textContent = isDark ? "☀ Light Mode" : "☾ Dark Mode";
+        }
+
+        function toggleTheme() {
+            const nextDark = !document.body.classList.contains("dark-mode");
+            localStorage.setItem("mnd-theme", nextDark ? "dark" : "light");
+            applyTheme(nextDark);
+        }
+
+        applyTheme(localStorage.getItem("mnd-theme") === "dark");
+
+        // 2. Real-Time Clock & Calendar Date
+        function updateClockAndDate() {
+            const now = new Date();
+
+            const timeStr = now.toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            const dateStr = now.toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            });
+
+            const dayStr = now.toLocaleDateString("en-US", {
+                weekday: "long"
+            });
+
+            document.getElementById("live-clock").textContent = timeStr;
+            document.getElementById("live-date").textContent = dateStr;
+            document.getElementById("live-day").textContent = dayStr;
+        }
+
+        updateClockAndDate();
+        setInterval(updateClockAndDate, 1000);
+    </script>
+
+</body>
+</html>

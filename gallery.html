@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | M&D </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2C2926;
+            --text-muted: #78716A;
+            --accent: #8C6D53;
+            --soft-accent: #F3ECE3;
+            --border-color: #EAE4DC;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .logo-badge {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+	.nav-logo-img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+}
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            max-width: 820px;
+            margin: 60px auto 28px auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .subtitle-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            font-size: 54px;
+            line-height: 1.1;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* --- FILTER BAR --- */
+        .filter-bar {
+            max-width: 980px;
+            margin: 0 auto 40px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background-color: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        /* --- WRAPPER --- */
+        .page-wrapper {
+            max-width: 980px;
+            margin: 0 auto 80px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 44px;
+        }
+
+        /* --- 6-PHOTO INTERACTIVE GALLERY GRID --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .photo-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 12px 12px 18px 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.03);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-6px) rotate(-0.5deg);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+            border-color: var(--accent);
+        }
+
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #EAE4DC;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .photo-card:hover .photo-frame img {
+            transform: scale(1.05);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(44, 41, 38, 0.82);
+            color: #fff;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+        }
+
+        .photo-meta {
+            padding: 12px 6px 2px 6px;
+        }
+
+        .photo-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .photo-meta h3 {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .photo-meta p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* --- LIGHTBOX POPUP MODAL --- */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(28, 25, 23, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox-overlay.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .lightbox-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            max-width: 780px;
+            width: 100%;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 24px 50px rgba(0,0,0,0.22);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .lightbox-box img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 14px;
+            background-color: #EAE4DC;
+            display: block;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+            transition: 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        .lightbox-details span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .lightbox-details h3 {
+            font-size: 32px;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .lightbox-details p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .lightbox-note {
+            background-color: var(--bg-color);
+            border-left: 3px solid var(--accent);
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        /* --- MEMORY CORNER --- */
+        .corner-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .memory-quote-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            min-height: 155px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .memory-quote-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .memory-quote-box small {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .shuffle-btn {
+            background-color: var(--text-main);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: 0.25s ease;
+        }
+
+        .shuffle-btn:hover {
+            background-color: var(--accent);
+        }
+
+        /* --- INLINE TRIBUTE SECTION (ATAS TRIBUTE WALL) --- */
+        .tribute-inline-section {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding-top: 8px;
+        }
+
+        .tribute-heading-block {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .tribute-heading-block h2 {
+            font-size: 48px;
+            line-height: 1.1;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tribute-heading-block h2 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .tribute-heading-block p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .spotlight-card {
+            background: linear-gradient(145deg, #FFFFFF 0%, #FAF5EE 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 14px 36px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+
+        .mode-switcher {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 6px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .mode-btn.active {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        .spotlight-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-style: italic;
+            line-height: 1.25;
+            color: var(--text-main);
+            max-width: 720px;
+            margin: 0 auto 14px auto;
+        }
+
+        .spotlight-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* --- LIVE TRIBUTE WISH WALL --- */
+        .wish-wall-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 32px;
+        }
+
+        .wish-wall-card h2 {
+            font-size: 34px;
+            margin-bottom: 6px;
+        }
+
+        .wish-wall-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .wish-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .wish-input {
+            flex: 1;
+            min-width: 210px;
+            padding: 11px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .wish-input:focus {
+            border-color: var(--accent);
+            background-color: #fff;
+        }
+
+        .wish-submit {
+            background-color: var(--text-main);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .wish-submit:hover {
+            background-color: var(--accent);
+        }
+
+        .wish-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .wish-item {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 13px;
+        }
+
+        .wish-item span {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- BOTTOM CTA --- */
+        .next-step-box {
+            padding: 36px 28px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .next-step-box h3 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .next-step-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-dark {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .btn-dark:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-light {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-light:hover {
+            border-color: var(--text-main);
+        }
+
+        /* --- END OF TOUR POPUP MODAL --- */
+        .end-tour-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(28, 25, 23, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .end-tour-overlay.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .end-tour-modal {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            max-width: 520px;
+            width: 100%;
+            padding: 36px 28px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 24px 50px rgba(0,0,0,0.24);
+        }
+
+        .end-tour-modal h3 {
+            font-size: 36px;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .end-tour-modal p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 8px;
+            width: 32px;
+            height: 32px;
+            line-height: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 14px;
+            background-color: var(--card-bg);
+        }
+
+        .back-to-top:hover {
+            border-color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 860px) {
+            .page-header h1,
+            .tribute-heading-block h2 {
+                font-size: 40px;
+            }
+            .spotlight-quote {
+                font-size: 26px;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .corner-grid,
+            .lightbox-box {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 14px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        body.dark-mode {
+            --bg-color: #171513;
+            --card-bg: #221F1C;
+            --text-main: #F5F1EC;
+            --text-muted: #B5ADA4;
+            --accent: #C79F7A;
+            --soft-accent: #2D2823;
+            --border-color: #35302B;
+            --nav-bg: rgba(23, 21, 19, 0.92);
+            --spotlight-grad: linear-gradient(145deg, #24201D 0%, #1C1916 100%);
+        }
+
+        body.dark-mode .hero-photo-card,
+        body.dark-mode .clock-widget,
+        body.dark-mode .nav-card,
+        body.dark-mode .spotlight-card,
+        body.dark-mode .letter-card,
+        body.dark-mode .pillar-card,
+        body.dark-mode .wish-wall-card,
+        body.dark-mode .next-step-box,
+        body.dark-mode .end-tour-modal {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        body.dark-mode .wish-input {
+            background-color: var(--soft-accent);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        body.dark-mode .wish-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .back-to-top {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        body.dark-mode header {
+            background-color: rgba(23, 21, 19, 0.94) !important;
+            border-bottom-color: #35302B !important;
+        }
+
+        body.dark-mode nav ul li a {
+            color: #B5ADA4 !important;
+        }
+
+        body.dark-mode nav ul li a:hover,
+        body.dark-mode nav ul li a.active {
+            color: #F5F1EC !important;
+        }
+
+        body.dark-mode .logo span {
+            color: #B5ADA4 !important;
+        }
+
+        body.dark-mode .mode-btn.active,
+        body.dark-mode .filter-btn.active,
+        body.dark-mode .tag-btn.active,
+        body.dark-mode .tab-btn.active,
+        body.dark-mode button.active {
+            background-color: #C79F7A !important;
+            color: #171513 !important;
+            border-color: #C79F7A !important;
+        }
+
+        body.dark-mode .btn-primary,
+        body.dark-mode .btn-dark,
+        body.dark-mode .unfold-btn,
+        body.dark-mode .wish-submit {
+            background-color: #C79F7A !important;
+            color: #171513 !important;
+        }
+
+        body.dark-mode button,
+        body.dark-mode .btn,
+        body.dark-mode .btn-primary,
+        body.dark-mode .btn-dark,
+        body.dark-mode .unfold-btn,
+        body.dark-mode .wish-submit,
+        body.dark-mode .fav-btn,
+        body.dark-mode .love-btn,
+        body.dark-mode .pin-btn,
+        body.dark-mode .shuffle-btn {
+            background-color: #C79F7A !important;
+            color: #171513 !important;
+            border-color: #C79F7A !important;
+        }
+
+        body.dark-mode .spotlight-card,
+        body.dark-mode .dedication-box,
+        body.dark-mode .spotlight-box {
+            background: #221F1C !important;
+            background-color: #221F1C !important;
+            color: #F5F1EC !important;
+            border-color: #35302B !important;
+        }
+
+        body.dark-mode .spotlight-quote,
+        body.dark-mode .spotlight-card blockquote,
+        body.dark-mode .spotlight-card p {
+            color: #F5F1EC !important;
+        }
+
+        body.dark-mode .child-badge,
+        body.dark-mode .card-badge,
+        body.dark-mode .tag-pill {
+            background-color: #221F1C !important;
+            color: #F5F1EC !important;
+            border-color: #C79F7A !important;
+        }
+    </style>
+<link rel="icon" type="image/png" href="castle.png">
+</head>
+<body id="top">
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+    <img src="castle.png" alt="Mom & Dad Logo" class="nav-logo-img">
+    Mom & Dad <span>little moments, kept</span>
+</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="mom.html">Mom</a></li>
+                    <li><a href="dad.html">Dad</a></li>
+                    <li><a href="family.html">Family</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <span class="subtitle-tag">Visual Keepsakes</span>
+        <h1>Photo <em>Gallery.</em></h1>
+        <p>Click any of the six photo cards below to pop it up in a closer view.</p>
+    </section>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPhotos('all', this)">All Photos (6)</button>
+        <button class="filter-btn" onclick="filterPhotos('parents', this)">Mom & Dad</button>
+        <button class="filter-btn" onclick="filterPhotos('service', this)">Service & Hobbies</button>
+        <button class="filter-btn" onclick="filterPhotos('family', this)">Family</button>
+    </div>
+
+    <main class="page-wrapper">
+
+        <!-- 6 PHOTO CARDS GRID -->
+        <section class="gallery-grid">
+
+            <!-- PHOTO 1 -->
+            <article class="photo-card reveal" data-cat="parents"
+                onclick="openLightbox('fam18.jpg', 'Mom & Dad Together', 'Mom & Dad', 'Two people who built a home on quiet strength and devotion.', 'Every photo of the two of them reminds us where our roots begin.')">
+                <div class="photo-frame">
+                    <img src="fam18.jpg" alt="Mom and Dad together">
+                    <span class="zoom-hint">Tap to view ⤢</span>
+                </div>
+                <div class="photo-meta">
+                    <span class="photo-tag">Mom & Dad</span>
+                    <h3>Side by Side</h3>
+                    <p>Timeless moments together.</p>
+                </div>
+            </article>
+
+            <!-- PHOTO 2 -->
+            <article class="photo-card reveal" data-cat="service"
+                onclick="openLightbox('mama-9.jpeg', 'Shooting Range Session', 'SERVICE · PDRM TRAINING', 'A glimpse into Mom’s tactical shooting practice—calm, composed, and fully focused from start to finish.', 'Honestly one of the coolest photos of Mom in action.')">
+                <div class="photo-frame">
+                    <img src="mama-9.jpeg" alt="Mom in PDRM service">
+                    <span class="zoom-hint">Tap to view ⤢</span>
+                </div>
+                <div class="photo-meta">
+                    <span class="photo-tag">Service & Hobbies</span>
+                    <h3>Another Side of Mom</h3>
+                    <p>Quiet focus behind the badge.</p>
+                </div>
+            </article>
+
+            <!-- PHOTO 3 -->
+            <article class="photo-card reveal" data-cat="service"
+                onclick="openLightbox('abah6.JPG', 'On Patrol Duty', 'SERVICE · ON DUTY', 'Captured in action while out patrolling on his police bike during his days on duty.', 'One of those cool, everyday moments from his time in the force.')">
+                <div class="photo-frame">
+                    <img src="abah6.JPG" alt="Dad PDRM leadership">
+                    <span class="zoom-hint">Tap to view ⤢</span>
+                </div>
+                <div class="photo-meta">
+                    <span class="photo-tag">Service & Hobbies</span>
+                    <h3>Out on Duty</h3>
+                    <p>A snapshot from his service years.</p>
+                </div>
+            </article>
+
+            <!-- PHOTO 4 -->
+            <article class="photo-card reveal" data-cat="family"
+                onclick="openLightbox('fam20.jpg', 'Exploring Lok Kawi together.', 'Family · SABAH 2019', 'Visiting Lok Kawi Wildlife Park together during our 2019 family holiday in Sabah.', 'Different places, new sights, and everyone together in one frame.')">
+                <div class="photo-frame">
+                    <img src="fam20.jpg" alt="family sabah trip">
+                    <span class="zoom-hint">Tap to view ⤢</span>
+                </div>
+                <div class="photo-meta">
+                    <span class="photo-tag">Family</span>
+                    <h3>Sabah Trip Memories</h3>
+                    <p>Out at Lok Kawi Wildlife Park.</p>
+                </div>
+            </article>
+
+            <!-- PHOTO 5 -->
+            <article class="photo-card reveal" data-cat="family"
+                onclick="openLightbox('fam19.JPG', 'Growing Up Together', 'Family', 'Early childhood days full of simple joys at home, before our youngest completed the family.', 'Different chapters, same warm roots.')">
+                <div class="photo-frame">
+                    <img src="fam19.JPG" alt="Family together">
+                    <span class="zoom-hint">Tap to view ⤢</span>
+                </div>
+                <div class="photo-meta">
+                    <span class="photo-tag">Family</span>
+                    <h3>Our Sibling Crew</h3>
+                    <p>When we were still three.</p>
+                </div>
+            </article>
+
+            <!-- PHOTO 6 -->
+            <article class="photo-card reveal" data-cat="family"
+                onclick="openLightbox('fam21.jpg', 'Raya Throwback', 'Family · EID 2016', 'Dressed in matching grey, gathered together at home, a snapshot of simpler times when we were all still growing up.', 'Ten years later, this frame still holds the warmth of our family’s favorite celebration.')">
+                <div class="photo-frame">
+                    <img src="fam21.jpg" alt="Everyday family memory">
+                    <span class="zoom-hint">Tap to view ⤢</span>
+                </div>
+                <div class="photo-meta">
+                    <span class="photo-tag">Family</span>
+                    <h3>Everyday Warmth</h3>
+                    <p>A moment frozen in time.</p>
+                </div>
+            </article>
+
+        </section>
+
+            <!-- MEMORY CORNER -->
+            <div class="memory-corner-card">
+                <div>
+                    <span class="subtitle-tag">02 · Memory Corner</span>
+                    <h2>Kept in Words</h2>
+                    <p>Click shuffle to flip through little reminders and family thoughts.</p>
+
+                    <div class="memory-quote-box">
+                        <p id="corner-quote">“Uniforms may hang up or retire, but the values Mom and Dad taught us stay forever.”</p>
+                        <small id="corner-tag">Memory #01 · Values</small>
+                    </div>
+                </div>
+
+                <button class="shuffle-btn" onclick="shuffleMemory()">Shuffle Memory ↻</button>
+            </div>
+        </section>
+
+        <!-- A TRIBUTE TO MOM & DAD (BAWAH MEMORY CORNER) -->
+        <section id="tribute-section" class="tribute-inline-section reveal">
+            <div class="tribute-heading-block">
+                <span class="subtitle-tag">With Deep Gratitude</span>
+                <h2>A Tribute to <em>Mom & Dad.</em></h2>
+                <p>For the uniforms worn in service, the quiet sacrifices behind closed doors, and the home you built for all four of us.</p>
+            </div>
+
+            <div class="spotlight-card">
+                <span class="subtitle-tag">Dedication Spotlight</span>
+
+                <div class="mode-switcher">
+                    <button type="button" class="mode-btn active" onclick="setSpotlight('both', this)">For Both of You</button>
+                    <button type="button" class="mode-btn" onclick="setSpotlight('mom', this)">For Mom</button>
+                    <button type="button" class="mode-btn" onclick="setSpotlight('dad', this)">For Dad</button>
+                </div>
+
+                <div id="spotlight-quote" class="spotlight-quote">
+                    “Thank you for showing us what strength looks like—both in the line of duty and in the quiet love of a family home.”
+                </div>
+                <p id="spotlight-sub" class="spotlight-sub">
+                    For Mom & Dad · The foundation of our family and our favorite example of love
+                </p>
+            </div>
+        </section>
+
+        <!-- LIVE TRIBUTE WISH WALL -->
+        <section id="tribute-wall" class="wish-wall-card reveal">
+            <span class="subtitle-tag">Tribute Wall</span>
+            <h2>Add a Tribute Note</h2>
+            <p>Write a short message or blessing for Mom & Dad—new notes appear right at the top.</p>
+
+            <form class="wish-form" onsubmit="addTributeWish(event)">
+                <input id="wish-name" type="text" class="wish-input" placeholder="Name (e.g., Dania / Family)" required style="max-width: 220px;">
+                <input id="wish-text" type="text" class="wish-input" placeholder="Write a warm tribute note for Mom & Dad..." required>
+                <button type="submit" class="wish-submit">Post Tribute +</button>
+            </form>
+
+            <div id="wish-list" class="wish-list">
+                <div class="wish-item">
+                    <span>FROM YOUR KIDS</span>
+                    Wishing Mom and Dad good health, peace of mind, and smoother days ahead. Thank you for everything. ♡
+                </div>
+                <div class="wish-item">
+                    <span>FAMILY ARCHIVE</span>
+                    A small digital space dedicated to preserving milestones, snapshots, and stories worth keeping.
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT PAGE BOX (TRIGGER END OF TOUR POPUP) -->
+        <section class="next-step-box reveal">
+            <span class="subtitle-tag">Final stop</span>
+            <h3>Wrapping Up the Memory Tour</h3>
+            <p>Ready to finish your visit or revisit any part of Mom & Dad’s story?</p>
+            <div class="btn-group">
+                <button type="button" class="btn-dark" onclick="openEndTourPopup()">End of Tour →</button>
+                <a href="family.html" class="btn-light">Our Family</a>
+                <a href="index.html" class="btn-light">Back to Home</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- POPUP LIGHTBOX MODAL -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeOnBackdrop(event)">
+        <div class="lightbox-box">
+            <button type="button" class="close-btn" onclick="closeLightbox()" title="Close">×</button>
+            <img id="lb-img" src="" alt="Expanded photo">
+            <div class="lightbox-details">
+                <span id="lb-tag">Category</span>
+                <h3 id="lb-title">Photo Title</h3>
+                <p id="lb-desc">Description text here.</p>
+                <div id="lb-note" class="lightbox-note">Little memory note.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- END OF TOUR POPUP MODAL -->
+    <div id="end-tour-popup" class="end-tour-overlay" onclick="closeEndTourOnBackdrop(event)">
+        <div class="end-tour-modal">
+            <button type="button" class="close-btn" onclick="closeEndTourPopup()" title="Close">×</button>
+            <span class="subtitle-tag">End of Tour</span>
+            <h3>Thank You for Visiting</h3>
+            <p>Revisit any chapter of Mom & Dad’s story or return to the homepage.</p>
+            <div class="btn-group">
+                <a href="index.html" class="btn-dark">← Back to Home</a>
+                <a href="mom.html" class="btn-light">Mom</a>
+                <a href="dad.html" class="btn-light">Dad</a>
+                <a href="gallery.html" class="btn-light">Gallery</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>for Mom & Dad ♡</p>
+        <p>© 2026 Dania Hannah · IMD318</p>
+        <a href="#top" class="back-to-top" title="Back to top">↑</a>
+    </footer>
+
+    <script>
+        // 1. Open Lightbox when clicking any photo card
+        function openLightbox(imgSrc, title, tag, desc, note) {
+            document.getElementById("lb-img").src = imgSrc;
+            document.getElementById("lb-title").textContent = title;
+            document.getElementById("lb-tag").textContent = tag;
+            document.getElementById("lb-desc").textContent = desc;
+            document.getElementById("lb-note").textContent = "♡ " + note;
+            document.getElementById("lightbox").classList.add("open");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("open");
+        }
+
+        function closeOnBackdrop(e) {
+            if (e.target.id === "lightbox") {
+                closeLightbox();
+            }
+        }
+
+        // 2. End of Tour Popup
+        function openEndTourPopup() {
+            document.getElementById("end-tour-popup").classList.add("open");
+        }
+
+        function closeEndTourPopup() {
+            document.getElementById("end-tour-popup").classList.remove("open");
+        }
+
+        function closeEndTourOnBackdrop(e) {
+            if (e.target.id === "end-tour-popup") {
+                closeEndTourPopup();
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeLightbox();
+                closeEndTourPopup();
+            }
+        });
+
+        // 3. Filter 6 photo cards
+        function filterPhotos(cat, clickedBtn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            clickedBtn.classList.add("active");
+
+            document.querySelectorAll(".photo-card").forEach(card => {
+                const cardCat = card.getAttribute("data-cat");
+                if (cat === "all" || cardCat === cat) {
+                    card.style.display = "block";
+                    setTimeout(() => card.classList.add("visible"), 40);
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // 4. Shuffle Memory Corner notes
+        const cornerMemories = [
+            {
+                text: "“Uniforms may hang up or retire, but the values Mom and Dad taught us stay forever.”",
+                tag: "Memory #01 · Values"
+            },
+            {
+                text: "“Growing up means looking back at old photos and realizing how much time quietly moved forward.”",
+                tag: "Memory #02 · Pride"
+            },
+            {
+                text: "“Four siblings, two parents—home is always the warmest place to return to.”",
+                tag: "Memory #03 · Home"
+            },
+            {
+                text: "“Thank you for every sacrifice, every reminder, and every quiet act of care.”",
+                tag: "Memory #04 · Gratitude"
+            }
+        ];
+
+        let memIndex = 0;
+        function shuffleMemory() {
+            memIndex = (memIndex + 1) % cornerMemories.length;
+            document.getElementById("corner-quote").textContent = cornerMemories[memIndex].text;
+            document.getElementById("corner-tag").textContent = cornerMemories[memIndex].tag;
+        }
+
+        // 5. Dedication Spotlight Switcher
+        const spotlights = {
+            both: {
+                quote: "“Thank you for showing us what strength looks like—both in the line of duty and in the quiet love of a family home.”",
+                sub: "For Mom & Dad · The foundation of our family and our favorite example of love"
+            },
+            mom: {
+                quote: "“Thank you for always choosing patience over anger, for listening without judgment, and for loving us even on our hardest days.”",
+                sub: "To Mom · A gentle soul whose strength holds all of us together."
+            },
+            dad: {
+                quote: "“Thank you for never getting tired of reminding us, guiding us, and wanting the very best for our lives.”",
+                sub: "For Dad · Forever grateful for your wisdom and guidance."
+            }
+        };
+
+        function setSpotlight(key, btn) {
+            document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("spotlight-quote").textContent = spotlights[key].quote;
+            document.getElementById("spotlight-sub").textContent = spotlights[key].sub;
+        }
+
+        // 6. Tribute Wall
+        function addTributeWish(e) {
+            e.preventDefault();
+            const nameEl = document.getElementById("wish-name");
+            const textEl = document.getElementById("wish-text");
+            const list = document.getElementById("wish-list");
+
+            const name = nameEl.value.trim();
+            const text = textEl.value.trim();
+            if (!name || !text) return;
+
+            const item = document.createElement("div");
+            item.className = "wish-item";
+            item.innerHTML = `<span>From ${escapeHtml(name)}</span>${escapeHtml(text)}`;
+
+            list.prepend(item);
+            nameEl.value = "";
+            textEl.value = "";
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // 7. Scroll Reveal
+        function revealOnScroll() {
+            document.querySelectorAll(".reveal").forEach(el => {
+                if (el.style.display === "none") return;
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 60) {
+                    el.classList.add("visible");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+        window.addEventListener("load", revealOnScroll);
+
+        if (localStorage.getItem("mnd-theme") === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
+
+</body>
+</html>

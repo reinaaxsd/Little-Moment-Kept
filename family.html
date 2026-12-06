@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Family | M&D </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2C2926;
+            --text-muted: #78716A;
+            --accent: #8C6D53;
+            --soft-accent: #F2ECE4;
+            --border-color: #EAE4DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .logo-badge {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+	.nav-logo-img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+}
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            max-width: 820px;
+            margin: 60px auto 34px auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .subtitle-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            font-size: 54px;
+            line-height: 1.1;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* --- WRAPPER --- */
+        .page-wrapper {
+            max-width: 980px;
+            margin: 0 auto 80px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 38px;
+        }
+
+        /* --- INTERACTIVE FAMILY BANNER --- */
+        .family-banner {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: center;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.03);
+        }
+
+        .vibe-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0 18px 0;
+        }
+
+        .vibe-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .vibe-btn.active,
+        .vibe-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        .vibe-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-style: italic;
+            line-height: 1.3;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            border-left: 3px solid var(--accent);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .banner-photo-frame {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 10px 10px 14px 10px;
+            text-align: center;
+            transform: rotate(1deg);
+            transition: transform 0.3s ease;
+        }
+
+        .banner-photo-frame:hover {
+            transform: rotate(0deg);
+        }
+
+        .banner-photo-frame img {
+            width: 100%;
+            height: 245px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 12px;
+            background-color: #EAE4DC;
+            display: block;
+        }
+
+        .photo-caption {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* --- SECTION HEADER & FILTER --- */
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-top h2 {
+            font-size: 38px;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .section-top p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-chip {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 7px 15px;
+            border-radius: 22px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .filter-chip.active,
+        .filter-chip:hover {
+            background-color: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* --- 4 CHILDREN CREATIVE GRID --- */
+        .children-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .child-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .child-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.05);
+            border-color: var(--accent);
+        }
+
+        .child-img-wrap {
+            position: relative;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .child-img-wrap img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: top;
+            background-color: #EAE4DC;
+            display: block;
+        }
+
+        .child-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: rgba(250, 248, 245, 0.94);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .child-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .child-number {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .child-body h3 {
+            font-size: 30px;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .child-body p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .child-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .note-toggle-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .note-toggle-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .heart-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .heart-btn.liked {
+            background-color: var(--soft-accent);
+            border-color: var(--accent);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .child-drawer {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            background-color: var(--bg-color);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .child-drawer.open {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* --- INTERACTIVE LITTLE FAMILY NOTEBOX --- */
+        .guestbook-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .guestbook-box h3 {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .guestbook-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .note-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .note-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 11px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .note-input:focus {
+            border-color: var(--accent);
+            background-color: #fff;
+        }
+
+        .submit-note-btn {
+            background-color: var(--text-main);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .submit-note-btn:hover {
+            background-color: var(--accent);
+        }
+
+        .sticky-notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .sticky-note {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .sticky-note span {
+            display: block;
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BOTTOM CTA --- */
+        .next-step-box {
+            padding: 36px 28px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .next-step-box h3 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .next-step-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-dark {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-dark:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-light {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-light:hover {
+            border-color: var(--text-main);
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 8px;
+            width: 32px;
+            height: 32px;
+            line-height: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 14px;
+            background-color: var(--card-bg);
+        }
+
+        .back-to-top:hover {
+            border-color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 820px) {
+            .page-header h1 {
+                font-size: 40px;
+            }
+            .family-banner,
+            .children-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 14px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+
+	body.dark-mode {
+    --bg-color: #171513;
+    --card-bg: #221F1C;
+    --text-main: #F5F1EC;
+    --text-muted: #B5ADA4;
+    --accent: #C79F7A;
+    --soft-accent: #2D2823;
+    --border-color: #35302B;
+    --nav-bg: rgba(23, 21, 19, 0.92);
+    --spotlight-grad: linear-gradient(145deg, #24201D 0%, #1C1916 100%);
+}
+
+body.dark-mode .hero-photo-card,
+body.dark-mode .clock-widget,
+body.dark-mode .nav-card,
+body.dark-mode .spotlight-card,
+body.dark-mode .letter-card,
+body.dark-mode .pillar-card,
+body.dark-mode .wish-wall-card,
+body.dark-mode .next-step-box {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-mode .wish-input {
+    background-color: var(--soft-accent);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .wish-input::placeholder {
+    color: var(--text-muted);
+}
+
+body.dark-mode .back-to-top {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+    body.dark-mode header {
+    background-color: rgba(23, 21, 19, 0.94) !important;
+    border-bottom-color: #35302B !important;
+}
+
+body.dark-mode nav ul li a {
+    color: #B5ADA4 !important;
+}
+
+body.dark-mode nav ul li a:hover,
+body.dark-mode nav ul li a.active {
+    color: #F5F1EC !important;
+}
+
+body.dark-mode .logo span {
+    color: #B5ADA4 !important;
+}
+
+/* Fix butang aktif / filter tag supaya teks sentiasa kontras & jelas */
+body.dark-mode .mode-btn.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .tag-btn.active,
+body.dark-mode .tab-btn.active,
+body.dark-mode button.active {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+    border-color: #C79F7A !important;
+}
+
+body.dark-mode .btn-primary,
+body.dark-mode .btn-dark,
+body.dark-mode .unfold-btn,
+body.dark-mode .wish-submit {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+}
+
+/* Betulkan butang supaya tak jadi putih tulisan putih */
+body.dark-mode button,
+body.dark-mode .btn,
+body.dark-mode .btn-primary,
+body.dark-mode .btn-dark,
+body.dark-mode .unfold-btn,
+body.dark-mode .wish-submit,
+body.dark-mode .fav-btn,
+body.dark-mode .love-btn,
+body.dark-mode .pin-btn,
+body.dark-mode .shuffle-btn {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+    border-color: #C79F7A !important;
+}
+
+/* Betulkan kotak besar spotlight yang kekal putih */
+body.dark-mode .spotlight-card,
+body.dark-mode .dedication-box,
+body.dark-mode .spotlight-box {
+    background: #221F1C !important;
+    background-color: #221F1C !important;
+    color: #F5F1EC !important;
+    border-color: #35302B !important;
+}
+
+body.dark-mode .spotlight-quote,
+body.dark-mode .spotlight-card blockquote,
+body.dark-mode .spotlight-card p {
+    color: #F5F1EC !important;
+}
+
+/* Betulkan label / badge atas gambar */
+body.dark-mode .child-badge,
+body.dark-mode .card-badge,
+body.dark-mode .tag-pill {
+    background-color: #221F1C !important;
+    color: #F5F1EC !important;
+    border-color: #C79F7A !important;
+}
+    </style>
+<link rel="icon" type="image/png" href="castle.png">
+</head>
+<body id="top">
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+    <img src="castle.png" alt="Mom & Dad Logo" class="nav-logo-img">
+    Mom & Dad <span>little moments, kept</span>
+</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="mom.html">Mom</a></li>
+                    <li><a href="dad.html">Dad</a></li>
+                    <li><a href="family.html" class="active">Family</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <span class="subtitle-tag">The Ones They Raised</span>
+        <h1>Our <em>Family.</em></h1>
+        <p>Four children shaped by two parents who knew both discipline and warmth—carrying different paths while always coming back to home.</p>
+    </section>
+
+    <main class="page-wrapper">
+
+        <!-- INTERACTIVE FAMILY VIBE BANNER -->
+        <section class="family-banner reveal">
+            <div>
+                <span class="subtitle-tag">Interactive Family Mood</span>
+                <h2>What Home Feels Like</h2>
+                <p style="color: var(--text-muted); font-size: 14px;">Click a moment tag below to switch our little family quote:</p>
+
+                <div class="vibe-pills">
+                    <button class="vibe-btn active" onclick="setFamilyVibe('home', this)">Everyday Home</button>
+                    <button class="vibe-btn" onclick="setFamilyVibe('breaks', this)">Weekends & Breaks</button>
+                </div>
+
+                <div id="vibe-text" class="vibe-quote">
+                    “No matter how busy life gets, coming back to Mom and Dad always feels like finding our calm.”
+                </div>
+            </div>
+
+            <div class="banner-photo-frame">
+                <!-- EDIT SINI: Letak gambar keluarga ('family-main.jpg') dalam folder sama -->
+                <img src="fam17.jpeg" alt="Our family together">
+                <p class="photo-caption">four siblings, two parents, one home ♡</p>
+            </div>
+        </section>
+
+        <!-- 4 CHILDREN SECTION HEADER + FILTER -->
+        <div class="section-top reveal">
+            <div>
+                <span class="subtitle-tag">01 · Four Siblings</span>
+                <h2>Meet the Four of Us</h2>
+                <p>Tap “Open story +” on any card to read a little memory or note.</p>
+            </div>
+
+            <div class="filter-row">
+                <button class="filter-chip active" onclick="filterKids('all', this)">All 4</button>
+                <button class="filter-chip" onclick="filterKids('older', this)">Older Brother</button>
+                <button class="filter-chip" onclick="filterKids('dania', this)">Dania</button>
+                <button class="filter-chip" onclick="filterKids('younger', this)">Younger Brothers</button>
+            </div>
+        </div>
+
+        <!-- 4 CARDS FOR THE CHILDREN -->
+        <section class="children-grid">
+
+            <!-- CHILD 1 -->
+            <article class="child-card reveal" data-kid="older">
+                <div class="child-img-wrap">
+                    <!-- EDIT SINI: Letak gambar 'child1.jpg' -->
+                    <img src="siblings8.jpeg" alt="First child / older brother">
+                    <span class="child-badge">Child 01 · Older Brother</span>
+                </div>
+                <div class="child-body">
+                    <div>
+                        <span class="child-number">Sibling 01</span>
+                        <!-- EDIT SINI: Boleh tulis nama panggilan abang -->
+                        <h3>Daniel Hakimi</h3>
+                        <!-- EDIT SINI: Edit cerita ringkas pasal abang (contoh: studying in KL, etc.) -->
+                        <p>21, the oldest brother in the family, currently away from home pursuing a Bachelor in Law Enforcement.</p>
+                    </div>
+
+                    <div>
+                        <div class="child-actions">
+                            <button class="note-toggle-btn" onclick="toggleKidNote(this, 'kid-note-1')">Open story +</button>
+                            <button class="heart-btn" onclick="toggleHeart(this)">♡ Favourite</button>
+                        </div>
+                        <div id="kid-note-1" class="child-drawer">
+                            <strong>Memory Note:</strong> Known for being friendly, easygoing with people, and hard-working, though his favourite pastime is teasing people a little too far until someone cries.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CHILD 2 (Me, Dania) -->
+            <article class="child-card reveal" data-kid="dania">
+                <div class="child-img-wrap">
+                    <!-- EDIT SINI: Letak gambar 'child2.jpg' -->
+                    <img src="siblings7.jpeg" alt="Dania Hannah">
+                    <span class="child-badge">Child 02 · Dania</span>
+                </div>
+                <div class="child-body">
+                    <div>
+                        <span class="child-number">Sibling 02</span>
+                        <h3>Dania Hannah</h3>
+                        <p>20, pursuing studies at UiTM, the only daughter, and the one putting this digital archive together.</p>
+                    </div>
+
+                    <div>
+                        <div class="child-actions">
+                            <button class="note-toggle-btn" onclick="toggleKidNote(this, 'kid-note-2')">Open story +</button>
+                            <button class="heart-btn" onclick="toggleHeart(this)">♡ Favourite</button>
+                        </div>
+                        <div id="kid-note-2" class="child-drawer">
+                            <strong>Memory Note:</strong> Quiet around most people and a little emotional at times, yet somehow the one who always ends up scolding her brothers at home.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CHILD 3 -->
+            <article class="child-card reveal" data-kid="younger">
+                <div class="child-img-wrap">
+                    <!-- EDIT SINI: Letak gambar 'child3.jpg' -->
+                    <img src="siblings3.jpeg" alt="Third child / younger brother">
+                    <span class="child-badge">Child 03 · Younger Brother</span>
+                </div>
+                <div class="child-body">
+                    <div>
+                        <span class="child-number">Sibling 03</span>
+                        <!-- EDIT SINI: Boleh tulis nama panggilan adik -->
+                        <h3>Danish Haziq</h3>
+                        <!-- EDIT SINI: Edit cerita ringkas pasal adik ke-3 -->
+                        <p>17, the quiet one who keeps to himself and doesn’t say much around the family.</p>
+                    </div>
+
+                    <div>
+                        <div class="child-actions">
+                            <button class="note-toggle-btn" onclick="toggleKidNote(this, 'kid-note-3')">Open story +</button>
+                            <button class="heart-btn" onclick="toggleHeart(this)">♡ Favourite</button>
+                        </div>
+                        <div id="kid-note-3" class="child-drawer">
+                            <strong>Memory Note:</strong> Rarely speaks up or hangs around much, though his track record of ending up in the hospital easily makes him the biggest troublemaker of the bunch.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CHILD 4 -->
+            <article class="child-card reveal" data-kid="younger">
+                <div class="child-img-wrap">
+                    <!-- EDIT SINI: Letak gambar 'child4.jpg' -->
+                    <img src="siblings4.jpeg" alt="Fourth child / youngest brother">
+                    <span class="child-badge">Child 04 · Youngest Brother</span>
+                </div>
+                <div class="child-body">
+                    <div>
+                        <span class="child-number">Sibling 04</span>
+                        <!-- EDIT SINI: Boleh tulis nama panggilan bongsu -->
+                        <h3>Darish Hamizan</h3>
+                        <!-- EDIT SINI: Edit cerita ringkas pasal adik bongsu -->
+                        <p>12, the youngest and tallest sibling, slightly quirky, and the most pampered and fussy one around.</p>
+                    </div>
+
+                    <div>
+                        <div class="child-actions">
+                            <button class="note-toggle-btn" onclick="toggleKidNote(this, 'kid-note-4')">Open story +</button>
+                            <button class="heart-btn" onclick="toggleHeart(this)">♡ Favourite</button>
+                        </div>
+                        <div id="kid-note-4" class="child-drawer">
+                            <strong>Memory Note:</strong> Acts brave on the surface, though deep down he’s pretty easily spooked. Funny enough, his biggest weakness is being scared of snails.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- INTERACTIVE MINI FAMILY NOTES BOARD -->
+        <section class="guestbook-box reveal">
+            <span class="subtitle-tag">02 · Little Memory Board</span>
+            <h3>Leave a Little Family Note</h3>
+            <p>Type a short sweet line or memory for Mom & Dad below and pin it onto this board.</p>
+
+            <form class="note-form" onsubmit="addFamilyNote(event)">
+                <input id="note-author" type="text" class="note-input" placeholder="Your name (e.g., Dania)" required style="max-width: 220px;">
+                <input id="note-message" type="text" class="note-input" placeholder="Write a short memory or thank-you note..." required>
+                <button type="submit" class="submit-note-btn">Pin Note +</button>
+            </form>
+
+            <div id="notes-board" class="sticky-notes-grid">
+                <div class="sticky-note">
+                    <span>From Dania</span>
+                    Thank you Mom & Dad for always supporting us through every chapter. ♡
+                </div>
+                <div class="sticky-note">
+                    <span>Home Note</span>
+                    Four kids, endless stories, and two parents who made it all possible.
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT PAGE BOX -->
+        <section class="next-step-box reveal">
+            <span class="subtitle-tag">Keep going</span>
+            <h3>Gallery</h3>
+            <p>Explore our photo gallery next and visit the tribute wall dedicated to Mom and Dad. </p>
+            <div class="btn-group">
+                <a href="gallery.html" class="btn-dark">Gallery →</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>for Mom & Dad ♡</p>
+        <p>© 2026 Dania Hannah · IMD318</p>
+        <a href="#top" class="back-to-top" title="Back to top">↑</a>
+    </footer>
+
+    <script>
+        const vibes = {
+            home: "“No matter how busy life gets, coming back to Mom and Dad always feels like finding our calm.”",
+            breaks: "“Weekends, holidays, and coming home—where simple conversations and shared meals feel extra special.”",
+       };
+
+        function setFamilyVibe(key, btn) {
+            document.querySelectorAll(".vibe-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("vibe-text").textContent = vibes[key];
+        }
+
+        function filterKids(category, clickedChip) {
+            document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+            clickedChip.classList.add("active");
+
+            const cards = document.querySelectorAll(".child-card");
+            cards.forEach(card => {
+                const kidType = card.getAttribute("data-kid");
+                if (category === "all" || kidType === category) {
+                    card.style.display = "flex";
+                    setTimeout(() => card.classList.add("visible"), 40);
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function toggleKidNote(btn, id) {
+            const drawer = document.getElementById(id);
+            const open = drawer.classList.toggle("open");
+            btn.textContent = open ? "Close story −" : "Open story +";
+        }
+
+        function toggleHeart(btn) {
+            const liked = btn.classList.toggle("liked");
+            btn.textContent = liked ? "♥ Loved" : "♡ Favourite";
+        }
+
+        function addFamilyNote(e) {
+            e.preventDefault();
+            const authorInput = document.getElementById("note-author");
+            const msgInput = document.getElementById("note-message");
+            const board = document.getElementById("notes-board");
+
+            const author = authorInput.value.trim();
+            const msg = msgInput.value.trim();
+            if (!author || !msg) return;
+
+            const card = document.createElement("div");
+            card.className = "sticky-note";
+            card.innerHTML = `<span>From ${escapeHtml(author)}</span>${escapeHtml(msg)}`;
+
+            board.prepend(card);
+            authorInput.value = "";
+            msgInput.value = "";
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach((el) => {
+                if (el.style.display === "none") return;
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 70) {
+                    el.classList.add("visible");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+        window.addEventListener("load", revealOnScroll);
+
+	if (localStorage.getItem("mnd-theme") === "dark") {
+    document.body.classList.add("dark-mode");
+}
+    </script>
+
+</body>
+</html>

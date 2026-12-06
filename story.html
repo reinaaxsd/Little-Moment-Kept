@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | M&D </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2C2926;
+            --text-muted: #78716A;
+            --accent: #8C6D53;
+            --soft-accent: #F3ECE3;
+            --border-color: #EAE4DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        /* --- TOP READING PROGRESS BAR --- */
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 200;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #C7A98B, var(--accent), var(--text-main));
+            transition: width 0.1s ease-out;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .logo-badge {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+	.nav-logo-img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+}
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- HERO HEADER --- */
+        .page-header {
+            max-width: 840px;
+            margin: 60px auto 34px auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .subtitle-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            line-height: 1.08;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .page-header h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto 22px auto;
+        }
+
+        /* --- INTERACTIVE LOVE COUNTER PILL --- */
+        .love-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+        }
+
+        .love-trigger {
+            background-color: var(--text-main);
+            color: #fff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.25s ease;
+        }
+
+        .love-trigger:hover {
+            background-color: var(--accent);
+            transform: scale(1.04);
+        }
+
+        .love-trigger:active {
+            transform: scale(0.95);
+        }
+
+        .love-count {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* --- FLOATING HEARTS ANIMATION --- */
+        .floating-heart {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 1.6s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-140px) scale(1.4) rotate(18deg);
+            }
+        }
+
+        /* --- FILTER TABS --- */
+        .filter-bar {
+            max-width: 960px;
+            margin: 10px auto 45px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background-color: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        /* --- INTERACTIVE TIMELINE WRAPPER --- */
+        .timeline-wrapper {
+            max-width: 960px;
+            margin: 0 auto 70px auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--border-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 42px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--bg-color);
+            border: 3px solid var(--accent);
+            z-index: 5;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background-color: var(--accent);
+            transform: translateX(-50%) scale(1.3);
+        }
+
+        /* --- STORY CARD --- */
+        .story-card {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 32px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.03);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 34px rgba(0,0,0,0.05);
+            border-color: var(--accent);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .year-pill {
+            background-color: var(--soft-accent);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .story-card h2 {
+            font-size: 34px;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .story-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .card-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-pill {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .action-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .extra-note {
+            display: none;
+            margin-top: 16px;
+            padding: 15px 18px;
+            background-color: var(--bg-color);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .extra-note.open {
+            display: block;
+            animation: slideDown 0.35s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 3D FLIP POLAROID SLOT --- */
+        .flip-scene {
+            perspective: 1000px;
+            height: 255px;
+            cursor: pointer;
+        }
+
+        .flip-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-scene.flipped .flip-card {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 10px 10px 14px 10px;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .flip-front img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            background-color: #EAE4DC;
+            display: block;
+        }
+
+        .flip-caption {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 6px;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            background-color: var(--soft-accent);
+            justify-content: center;
+            align-items: center;
+            padding: 22px;
+        }
+
+        .flip-back span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .flip-back p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .flip-back small {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* --- MINI INTERACTIVE COUPLE TRIVIA QUIZ --- */
+        .trivia-box {
+            max-width: 960px;
+            margin: 0 auto 70px auto;
+            padding: 0 24px;
+        }
+
+        .trivia-inner {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 34px;
+            text-align: center;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.03);
+        }
+
+        .trivia-inner h3 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .trivia-question {
+            font-size: 16px;
+            color: var(--text-main);
+            font-weight: 500;
+            margin: 16px 0 20px 0;
+        }
+
+        .trivia-options {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .opt-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .opt-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .opt-btn.correct {
+            background-color: #2E5A44;
+            color: #fff;
+            border-color: #2E5A44;
+        }
+
+        .opt-btn.wrong {
+            background-color: #9E4747;
+            color: #fff;
+            border-color: #9E4747;
+        }
+
+        .trivia-feedback {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            min-height: 22px;
+            margin-bottom: 12px;
+        }
+
+        /* --- BOTTOM CTA --- */
+        .next-step-box {
+            max-width: 912px;
+            margin: 0 auto 80px auto;
+            padding: 38px 28px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            text-align: center;
+        }
+
+        .next-step-box h3 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .next-step-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-dark {
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-dark:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-light {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-light:hover {
+            border-color: var(--text-main);
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px) scale(0.98);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 8px;
+            width: 32px;
+            height: 32px;
+            line-height: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 14px;
+            background-color: var(--card-bg);
+        }
+
+        .back-to-top:hover {
+            border-color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 850px) {
+            .page-header h1 {
+                font-size: 42px;
+            }
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline-line,
+            .timeline-dot {
+                display: none;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 14px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+
+	body.dark-mode {
+    --bg-color: #171513;
+    --card-bg: #221F1C;
+    --text-main: #F5F1EC;
+    --text-muted: #B5ADA4;
+    --accent: #C79F7A;
+    --soft-accent: #2D2823;
+    --border-color: #35302B;
+    --nav-bg: rgba(23, 21, 19, 0.92);
+    --spotlight-grad: linear-gradient(145deg, #24201D 0%, #1C1916 100%);
+}
+
+body.dark-mode .hero-photo-card,
+body.dark-mode .clock-widget,
+body.dark-mode .nav-card,
+body.dark-mode .spotlight-card,
+body.dark-mode .letter-card,
+body.dark-mode .pillar-card,
+body.dark-mode .wish-wall-card,
+body.dark-mode .next-step-box {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-mode .wish-input {
+    background-color: var(--soft-accent);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .wish-input::placeholder {
+    color: var(--text-muted);
+}
+
+body.dark-mode .back-to-top {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+   body.dark-mode header {
+    background-color: rgba(23, 21, 19, 0.94) !important;
+    border-bottom-color: #35302B !important;
+}
+
+body.dark-mode nav ul li a {
+    color: #B5ADA4 !important;
+}
+
+body.dark-mode nav ul li a:hover,
+body.dark-mode nav ul li a.active {
+    color: #F5F1EC !important;
+}
+
+body.dark-mode .logo span {
+    color: #B5ADA4 !important;
+}
+
+/* Fix butang aktif / filter tag supaya teks sentiasa kontras & jelas */
+body.dark-mode .mode-btn.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .tag-btn.active,
+body.dark-mode .tab-btn.active,
+body.dark-mode button.active {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+    border-color: #C79F7A !important;
+}
+
+body.dark-mode .btn-primary,
+body.dark-mode .btn-dark,
+body.dark-mode .unfold-btn,
+body.dark-mode .wish-submit {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+}
+
+/* Betulkan butang supaya tak jadi putih tulisan putih */
+body.dark-mode button,
+body.dark-mode .btn,
+body.dark-mode .btn-primary,
+body.dark-mode .btn-dark,
+body.dark-mode .unfold-btn,
+body.dark-mode .wish-submit,
+body.dark-mode .fav-btn,
+body.dark-mode .love-btn,
+body.dark-mode .pin-btn,
+body.dark-mode .shuffle-btn {
+    background-color: #C79F7A !important;
+    color: #171513 !important;
+    border-color: #C79F7A !important;
+}
+
+/* Betulkan kotak besar spotlight yang kekal putih */
+body.dark-mode .spotlight-card,
+body.dark-mode .dedication-box,
+body.dark-mode .spotlight-box {
+    background: #221F1C !important;
+    background-color: #221F1C !important;
+    color: #F5F1EC !important;
+    border-color: #35302B !important;
+}
+
+body.dark-mode .spotlight-quote,
+body.dark-mode .spotlight-card blockquote,
+body.dark-mode .spotlight-card p {
+    color: #F5F1EC !important;
+}
+
+/* Betulkan label / badge atas gambar */
+body.dark-mode .child-badge,
+body.dark-mode .card-badge,
+body.dark-mode .tag-pill {
+    background-color: #221F1C !important;
+    color: #F5F1EC !important;
+    border-color: #C79F7A !important;
+}
+    </style>
+<link rel="icon" type="image/png" href="castle.png">
+</head>
+<body id="top">
+
+    <!-- READING PROGRESS BAR -->
+    <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+    <img src="castle.png" alt="Mom & Dad Logo" class="nav-logo-img">
+    Mom & Dad <span>little moments, kept</span>
+</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="story.html" class="active">Our Story</a></li>
+                    <li><a href="mom.html">Mom</a></li>
+                    <li><a href="dad.html">Dad</a></li>
+                    <li><a href="family.html">Family</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <span class="subtitle-tag">Interactive Story Scrapbook</span>
+        <h1>Two Hearts, <em>One Journey.</em></h1>
+        <p>Click any photo card to flip it around, unlock hidden notes along their timeline, and send a little love as you scroll through their story.</p>
+
+        <div class="love-bar">
+            <button class="love-trigger" onclick="sendLove(event)">Send Love ♡</button>
+            <span class="love-count"><strong id="love-num">22</strong> hearts sent for Mom & Dad</span>
+        </div>
+    </section>
+
+    <!-- FILTER TABS -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterTimeline('all', this)">All Chapters</button>
+        <button class="filter-btn" onclick="filterTimeline('marriage', this)">2003 · Beginning</button>
+        <button class="filter-btn" onclick="filterTimeline('service', this)">Duty & Uniform</button>
+        <button class="filter-btn" onclick="filterTimeline('family', this)">Home & Legacy</button>
+    </div>
+
+    <!-- INTERACTIVE TIMELINE -->
+    <section class="timeline-wrapper">
+        <div class="timeline-line"></div>
+
+        <!-- CHAPTER 1 -->
+        <div class="timeline-item reveal" data-cat="marriage">
+            <div class="timeline-dot"></div>
+            <article class="story-card">
+                <div class="story-grid">
+                    <div>
+                        <div class="story-meta">
+                            <span class="year-pill">Chapter 01 · 2003</span>
+                        </div>
+                        <h2>Where Their Story Began</h2>
+                        <p>Mom and Dad began their marriage in 2003, two different personalities coming together to build a steady, loving home for our family.</p>
+                        <div class="card-controls">
+                            <button class="action-pill" onclick="toggleNote(this, 'note-1')">Read memory note +</button>
+                            <button class="action-pill" onclick="flipPhoto('flip-1')">Flip photo ↻</button>
+                        </div>
+                    </div>
+
+                    <div id="flip-1" class="flip-scene" onclick="flipPhoto('flip-1')">
+                        <div class="flip-card">
+                            <div class="flip-face flip-front">
+                                <!-- EDIT SINI: Gambar 'story-wedding.jpg' -->
+                                <img src="fam22.jpeg" alt="Mom and Dad 2003">
+                                <span class="flip-caption">tap photo to flip ↻</span>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <span>Behind the Photo · 2003</span>
+                                <p>“Captured on the pelamin—the beginning of a lifelong partnership built one day at a time”</p>
+                                <small>tap again to flip back ↺</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="note-1" class="extra-note">
+                    <strong>Little Note:</strong> Every big family story starts with two people deciding to walk side by side—no matter what life brings.
+                </div>
+            </article>
+        </div>
+
+        <!-- CHAPTER 2 -->
+        <div class="timeline-item reveal" data-cat="service">
+            <div class="timeline-dot"></div>
+            <article class="story-card">
+                <div class="story-grid">
+                    <div>
+                        <div class="story-meta">
+                            <span class="year-pill">Chapter 02 · PDRM Service</span>
+                        </div>
+                        <h2>Serving Side by Side in the Force</h2>
+                        <p>Wearing the same uniform meant understanding each other's world. Mom and Dad both served in PDRM, supporting one another through every chapter of duty and family life.</p>
+                        <div class="card-controls">
+                            <button class="action-pill" onclick="toggleNote(this, 'note-2')">Read memory note +</button>
+                            <button class="action-pill" onclick="flipPhoto('flip-2')">Flip photo ↻</button>
+                        </div>
+                    </div>
+
+                    <div id="flip-2" class="flip-scene" onclick="flipPhoto('flip-2')">
+                        <div class="flip-card">
+                            <div class="flip-face flip-front">
+                                <!-- EDIT SINI: Gambar 'story-service.jpg' -->
+                                <img src="fam16.jpeg" alt="Mom and Dad in service">
+                                <span class="flip-caption">tap photo to flip ↻</span>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <span>Behind the Photo · Duty</span>
+                                <p>“They understood the weight of the badge better than anyone else ever could.”</p>
+                                <small>tap again to flip back ↺</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="note-2" class="extra-note">
+                    <strong>Little Note:</strong> Growing up watching both parents wear the uniform taught us discipline, courage, and quiet pride.
+                </div>
+            </article>
+        </div>
+
+        <!-- CHAPTER 3 -->
+        <div class="timeline-item reveal" data-cat="family">
+            <div class="timeline-dot"></div>
+            <article class="story-card">
+                <div class="story-grid">
+                    <div>
+                        <div class="story-meta">
+                            <span class="year-pill">Chapter 03 · Family & Home</span>
+                        </div>
+                        <h2>Raising Four Kids & Building Home</h2>
+                        <p>Mom and Dad built a loving, grounded home where all four of us always felt safe and cared for.</p>
+                        <div class="card-controls">
+                            <button class="action-pill" onclick="toggleNote(this, 'note-3')">Read memory note +</button>
+                            <button class="action-pill" onclick="flipPhoto('flip-3')">Flip photo ↻</button>
+                        </div>
+                    </div>
+
+                    <div id="flip-3" class="flip-scene" onclick="flipPhoto('flip-3')">
+                        <div class="flip-card">
+                            <div class="flip-face flip-front">
+                                <!-- EDIT SINI: Gambar 'story-family.jpg' -->
+                                <img src="fam15.jpeg" alt="Mom and Dad with family">
+                                <span class="flip-caption">tap photo to flip ↻</span>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <span>Behind the Photo · Home</span>
+                                <p>“Strict when needed, soft when it mattered most—our safe place in every season.”</p>
+                                <small>tap again to flip back ↺</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="note-3" class="extra-note">
+                    <strong>Little Note:</strong> One of those rare occasions when all six of us are gathered in the same frame.
+                </div>
+            </article>
+        </div>
+
+        <!-- CHAPTER 4 -->
+        <div class="timeline-item reveal" data-cat="family">
+            <div class="timeline-dot"></div>
+            <article class="story-card">
+                <div class="story-grid">
+                    <div>
+                        <div class="story-meta">
+                            <span class="year-pill">Chapter 04 · Today & Always</span>
+                        </div>
+                        <h2>23 Years & Counting</h2>
+                        <p>Over two decades later, their story continues in quieter mornings, shared laughs, and enjoying the life they built together.</p>
+                        <div class="card-controls">
+                            <button class="action-pill" onclick="toggleNote(this, 'note-4')">Read memory note +</button>
+                            <button class="action-pill" onclick="flipPhoto('flip-4')">Flip photo ↻</button>
+                        </div>
+                    </div>
+
+                    <div id="flip-4" class="flip-scene" onclick="flipPhoto('flip-4')">
+                        <div class="flip-card">
+                            <div class="flip-face flip-front">
+                                <!-- EDIT SINI: Gambar 'story-now.jpg' -->
+                                <img src="fam14.jpeg" alt="Mom and Dad now">
+                                <span class="flip-caption">tap photo to flip ↻</span>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <span>Behind the Photo · Forever</span>
+                                <p>“Still our favourite love story—written in quiet loyalty and everyday kindness.”</p>
+                                <small>tap again to flip back ↺</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="note-4" class="extra-note">
+                    <strong>Little Note:</strong> Here's to many more healthy, peaceful, and happy years ahead for both of you. ♡
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE COUPLE TRIVIA MINI-GAME -->
+    <section class="trivia-box reveal">
+        <div class="trivia-inner">
+            <span class="subtitle-tag">Fun Mini-Game</span>
+            <h3>How Well Do You Know Mom & Dad?</h3>
+            <p style="color: var(--text-muted); font-size: 14px;">Test your memory with a quick 3-question mini quiz!</p>
+
+            <div id="quiz-q" class="trivia-question">1. In which year did Mom and Dad get married?</div>
+            <div id="quiz-opts" class="trivia-options">
+                <button class="opt-btn" onclick="checkAnswer(this, false)">2001</button>
+                <button class="opt-btn" onclick="checkAnswer(this, true)">2003</button>
+                <button class="opt-btn" onclick="checkAnswer(this, false)">2007</button>
+            </div>
+            <div id="quiz-feedback" class="trivia-feedback"></div>
+            <button class="action-pill" onclick="nextQuestion()">Next Question →</button>
+        </div>
+    </section>
+
+    <!-- NEXT PAGE BOX -->
+    <section class="next-step-box reveal">
+        <span class="subtitle-tag">Continue the journey</span>
+        <h3>Read Their Individual Stories</h3>
+        <p>Explore Mom's and Dad's personal profiles next, or see the four of us on the Family page.</p>
+        <div class="btn-group">
+            <a href="mom.html" class="btn-dark">Mom's Profile →</a>
+            <a href="dad.html" class="btn-dark">Dad's Profile →</a>
+            <a href="family.html" class="btn-light">Our Family</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>for Mom & Dad ♡</p>
+        <p>© 2026 Dania Hannah · IMD318</p>
+        <a href="#top" class="back-to-top" title="Back to top">↑</a>
+    </footer>
+
+    <script>
+        // 1. Reading progress bar on scroll
+        window.addEventListener("scroll", () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-fill").style.width = scrolled + "%";
+            revealOnScroll();
+        });
+
+        // 2. Floating hearts animation
+        let loveCount = 22;
+        function sendLove(e) {
+            loveCount++;
+            document.getElementById("love-num").textContent = loveCount;
+
+            for (let i = 0; i < 4; i++) {
+                const heart = document.createElement("div");
+                heart.className = "floating-heart";
+                heart.textContent = i % 2 === 0 ? "♡" : "♥";
+                heart.style.color = i % 2 === 0 ? "#8C6D53" : "#C46D5E";
+                heart.style.left = (e.clientX + (Math.random() * 50 - 25)) + "px";
+                heart.style.top = (e.clientY - 10) + "px";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1600);
+            }
+        }
+
+        // 3. 3D Photo Flip
+        function flipPhoto(id) {
+            document.getElementById(id).classList.toggle("flipped");
+        }
+
+        // 4. Expandable Memory Notes
+        function toggleNote(btn, noteId) {
+            const note = document.getElementById(noteId);
+            const isOpen = note.classList.toggle("open");
+            btn.textContent = isOpen ? "Hide memory note −" : "Read memory note +";
+        }
+
+        // 5. Filter Timeline Chapters
+        function filterTimeline(cat, clickedBtn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            clickedBtn.classList.add("active");
+
+            document.querySelectorAll(".timeline-item").forEach(item => {
+                const itemCat = item.getAttribute("data-cat");
+                if (cat === "all" || itemCat === cat) {
+                    item.style.display = "flex";
+                    setTimeout(() => item.classList.add("visible"), 50);
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        // 6. Interactive Couple Trivia Mini-Game
+        const triviaData = [
+            {
+                q: "1. In which year did Mom and Dad get married?",
+                opts: [
+                    { text: "2001", ok: false },
+                    { text: "2003", ok: true },
+                    { text: "2007", ok: false }
+                ],
+                msg: "Spot on! They got married in 2004 ♡"
+            },
+            {
+                q: "2. Where did Dad serve as Chief of Police Station from 2016 to 2019?",
+                opts: [
+                    { text: "Balai Polis Bau, Sarawak", ok: true },
+                    { text: "Balai Polis Miri", ok: false },
+                    { text: "Balai Polis Bintulu", ok: false }
+                ],
+                msg: "Correct! Sarjan Mejar & Chief of Balai Polis Bau before retiring in 2019."
+            },
+            {
+                q: "3. Which unit does Mom serve in as a Police Inspector in Kuching?",
+                opts: [
+                    { text: "Traffic Investigation Unit", ok: false },
+                    { text: "Air Wing Unit (Pasukan Polis Udara)", ok: true },
+                    { text: "Marine Police", ok: false }
+                ],
+                msg: "Yes! Inspector in the PDRM Air Wing Unit with 28 years of service!"
+            }
+        ];
+
+        let currentQ = 0;
+
+        function checkAnswer(btn, isCorrect) {
+            const feedback = document.getElementById("quiz-feedback");
+            document.querySelectorAll(".opt-btn").forEach(b => {
+                b.classList.remove("correct", "wrong");
+            });
+
+            if (isCorrect) {
+                btn.classList.add("correct");
+                feedback.textContent = triviaData[currentQ].msg;
+            } else {
+                btn.classList.add("wrong");
+                feedback.textContent = "Not quite—try clicking another option!";
+            }
+        }
+
+        function nextQuestion() {
+            currentQ = (currentQ + 1) % triviaData.length;
+            const item = triviaData[currentQ];
+            document.getElementById("quiz-q").textContent = item.q;
+            document.getElementById("quiz-feedback").textContent = "";
+
+            const optsDiv = document.getElementById("quiz-opts");
+            optsDiv.innerHTML = "";
+            item.opts.forEach(opt => {
+                const b = document.createElement("button");
+                b.className = "opt-btn";
+                b.textContent = opt.text;
+                b.onclick = () => checkAnswer(b, opt.ok);
+                optsDiv.appendChild(b);
+            });
+        }
+
+        // 7. Scroll Reveal
+        function revealOnScroll() {
+            document.querySelectorAll(".reveal").forEach(el => {
+                if (el.style.display === "none") return;
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 60) {
+                    el.classList.add("visible");
+                }
+            });
+        }
+
+        window.addEventListener("load", revealOnScroll);
+
+	if (localStorage.getItem("mnd-theme") === "dark") {
+    document.body.classList.add("dark-mode");
+}
+    </script>
+
+</body>
+</html>
